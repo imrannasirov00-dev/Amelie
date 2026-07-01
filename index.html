@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Амели</title>
+<style>
+body{margin:0;font-family:Arial;background:radial-gradient(circle at 20% 20%,#3b2323,#0d1020 60%,#12081e);color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{max-width:700px;width:92%;text-align:center}
+h1{font-size:64px;margin:10px 0}.heart{font-size:60px;color:#ff6a3d;animation:pulse 1.5s infinite}
+button{background:#ff6a3d;color:#fff;border:none;border-radius:40px;padding:16px 34px;font-size:20px;cursor:pointer;margin:8px}
+.opt{display:block;width:100%;max-width:500px;margin:10px auto}
+#timer{font-size:22px;margin:10px}
+@keyframes pulse{50%{transform:scale(1.15)}}
+</style></head><body><div class="card" id="app"></div>
+<script>
+const qs=[
+["Какие страны Амели нравятся больше всего?",["Испания и Франция","Италия и Германия","Англия и США","Япония и Корея"],0],
+["Какие времена года она любит?",["Осень и зима","Весна и лето","Только зиму","Только осень"],1],
+["Какая достопримечательность ей нравится больше всего?",["Статуя Свободы","Биг-Бен","Эйфелева башня","Колизей"],2],
+["Какие цветы она любит?",["Пионы","Розы","Тюльпаны","Лилии"],0],
+["Какие её любимые цвета?",["Розовый, белый, коричневый и чёрный","Красный и синий","Зелёный и жёлтый","Фиолетовый и оранжевый"],0]
+];
+let i=0,s=0,t=60,int;
+const app=document.getElementById("app");
+function home(){app.innerHTML=`<div class=heart>❤</div><h1>Амели</h1><p>Знаешь ли ты её?</p><p>5 вопросов · 1 минута</p><button onclick="start()">Поехали →</button>`}
+window.start=()=>{int=setInterval(()=>{t--;if(t<=0){clearInterval(int);end()}render()},1000);render()}
+function render(){if(i>=qs.length)return end();let q=qs[i];app.innerHTML=`<div id=timer>⏱ ${t} сек</div><h2>${q[0]}</h2>`;q[1].forEach((o,n)=>{app.innerHTML+=`<button class="opt" onclick="ans(${n})">${o}</button>`})}
+window.ans=n=>{if(n===qs[i][2])s++;i++;render()}
+function end(){clearInterval(int);let txt=["Нужно узнать её получше 😊","Неплохо 🙂","Хорошо 😄","Очень хорошо ❤️","Почти идеально 🔥","Идеально! 💖"][s];
+app.innerHTML=`<h1>${s}/5</h1><h2>${txt}</h2><button onclick="location.reload()">Пройти снова</button>`}
+home();
+</script></body></html>
